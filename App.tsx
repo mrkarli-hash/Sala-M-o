@@ -33,11 +33,15 @@ const App: React.FC = () => {
     });
   };
 
+  const clearCart = () => {
+    setCart([]);
+  };
+
   return (
     <Router>
       <ScrollToTop />
       <div className="flex flex-col min-h-screen bg-brand-black font-sans">
-        <Navbar cart={cart} />
+        <Navbar cart={cart} clearCart={clearCart} />
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<Home />} />
